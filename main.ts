@@ -18,9 +18,11 @@
 // sizing, a hard stop-loss, staged take-profits, a trailing exit once a trade
 // is well in profit, a time exit for trades that go nowhere, and an equity
 // drawdown guard that stops opening new positions long before the 50%
-// guardrail could be threatened. Early on, sizing is smaller and breadth is
-// favoured so the bot banks round trips on at least twenty distinct coins;
-// only then does it size up on the strongest second legs.
+// guardrail could be threatened. Two entry tiers share the same exit rules:
+// strict second legs at full (still small) size, plus a looser breadth tier
+// at token size that runs only until round trips on 24 distinct coins are
+// banked, so the twenty-coin guardrail is cleared cheaply and never by
+// loosening the main book. Only after breadth is secured does sizing step up.
 //
 // Determinism: no clock, no environment, no Math.random. Every tie is broken
 // by mint address, so two executions emit byte-identical orders.
